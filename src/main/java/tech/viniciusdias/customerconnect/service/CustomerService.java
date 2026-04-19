@@ -66,17 +66,25 @@ public class CustomerService {
     }
 
     private static void updateCustomerData(UpdateCustomerDto dto, Optional<CustomerEntity> customer) {
+        boolean updated = false;
         if (StringUtils.hasText(dto.name())) {
             customer.get().setName(dto.name());
+            updated = true;
         }
         if (StringUtils.hasText(dto.email())) {
             customer.get().setEmail(dto.email());
+            updated = true;
         }
         if (StringUtils.hasText(dto.cpf())) {
             customer.get().setCpf(dto.cpf());
+            updated = true;
         }
         if (StringUtils.hasText(dto.phoneNumber())) {
             customer.get().setPhoneNumber(dto.phoneNumber());
+            updated = true;
+        }
+        if (updated) {
+            customer.get().setUpdateDate(LocalDateTime.now());
         }
     }
 
