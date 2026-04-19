@@ -1,0 +1,24 @@
+meta {
+  name: Update Customer
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/customers/1
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "João da Silva Atualizado",
+    "email": "joao.silva.novo@example.com",
+    "cpf": "12345678900",
+    "phoneNumber": "+5511988888888"
+  }
+}
