@@ -1,6 +1,8 @@
 package tech.viniciusdias.customerconnect.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -19,8 +21,10 @@ public class CustomerEntity {
     private String cpf;
     @Column(name="phone_number")
     private String phoneNumber;
-    @Column(name="register_date")
+    @CreationTimestamp
+    @Column(name="register_date", updatable = false)
     private LocalDateTime registerDate;
+    @UpdateTimestamp
     @Column(name = "updated_date")
     private LocalDateTime updatedDate;
 

@@ -10,7 +10,6 @@ import tech.viniciusdias.customerconnect.controller.dto.CreateCustomerDto;
 import tech.viniciusdias.customerconnect.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -25,8 +24,6 @@ public class CustomerService {
         customer.setEmail(dto.email());
         customer.setCpf(dto.cpf());
         customer.setPhoneNumber(dto.phoneNumber());
-        customer.setRegisterDate(LocalDateTime.now());
-        customer.setUpdateDate(LocalDateTime.now());
         return customerRepository.save(customer);
     }
 
@@ -66,25 +63,17 @@ public class CustomerService {
     }
 
     private static void updateCustomerData(UpdateCustomerDto dto, Optional<CustomerEntity> customer) {
-        boolean updated = false;
         if (StringUtils.hasText(dto.name())) {
             customer.get().setName(dto.name());
-            updated = true;
         }
         if (StringUtils.hasText(dto.email())) {
             customer.get().setEmail(dto.email());
-            updated = true;
         }
         if (StringUtils.hasText(dto.cpf())) {
             customer.get().setCpf(dto.cpf());
-            updated = true;
         }
         if (StringUtils.hasText(dto.phoneNumber())) {
             customer.get().setPhoneNumber(dto.phoneNumber());
-            updated = true;
-        }
-        if (updated) {
-            customer.get().setUpdateDate(LocalDateTime.now());
         }
     }
 
