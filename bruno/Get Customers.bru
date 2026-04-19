@@ -6,7 +6,7 @@ meta {
 
 get {
   url: {{baseUrl}}/customers?pageSize=15&direction=desc&cpf=12345678901
-  body: json
+  body: none
   auth: none
 }
 
@@ -15,16 +15,9 @@ params:query {
   direction: desc
   cpf: 12345678901
   ~page: 1
+  ~email: joao.silva@example.com
 }
 
 headers {
   Content-Type: application/json
-}
-
-body:json {
-  {
-    "name": "João da Silva",
-    "cpf": "12345678900",
-    "phoneNumber": "+5511999999999"
-  }
 }
