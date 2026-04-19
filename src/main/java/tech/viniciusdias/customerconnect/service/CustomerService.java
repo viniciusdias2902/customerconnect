@@ -57,6 +57,7 @@ public class CustomerService {
         Optional<CustomerEntity> customer = customerRepository.findById(customerId);
         if (customer.isPresent()) {
             updateCustomerData(dto, customer);
+            customerRepository.save(customer.get());
         }
         return customer;
 
@@ -68,9 +69,6 @@ public class CustomerService {
         }
         if (StringUtils.hasText(dto.email())) {
             customer.get().setEmail(dto.email());
-        }
-        if (StringUtils.hasText(dto.cpf())) {
-            customer.get().setCpf(dto.cpf());
         }
         if (StringUtils.hasText(dto.phoneNumber())) {
             customer.get().setPhoneNumber(dto.phoneNumber());

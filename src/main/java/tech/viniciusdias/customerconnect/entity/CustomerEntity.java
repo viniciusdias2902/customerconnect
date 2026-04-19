@@ -17,7 +17,7 @@ public class CustomerEntity {
     private String name;
     @Column(name = "email", unique = true)
     private String email;
-    @Column(name = "cpf", unique = true)
+    @Column(name = "cpf", unique = true, updatable = false)
     private String cpf;
     @Column(name="phone_number")
     private String phoneNumber;
