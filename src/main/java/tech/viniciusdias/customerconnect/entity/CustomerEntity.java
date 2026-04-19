@@ -59,13 +59,6 @@ public class CustomerEntity {
         this.cpf = cpf;
     }
 
-    public String getCPF() {
-        return cpf;
-    }
-
-    public void setCPF(String cpf) {
-        this.cpf = cpf;
-    }
 
     public String getPhoneNumber() {
         return phoneNumber;

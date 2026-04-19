@@ -23,7 +23,7 @@ public class CustomerService {
         CustomerEntity customer = new CustomerEntity();
         customer.setName(dto.name());
         customer.setEmail(dto.email());
-        customer.setCPF(dto.cpf());
+        customer.setCpf(dto.cpf());
         customer.setPhoneNumber(dto.phoneNumber());
         customer.setRegisterDate(LocalDateTime.now());
         customer.setUpdateDate(LocalDateTime.now());
@@ -73,7 +73,7 @@ public class CustomerService {
             customer.get().setEmail(dto.email());
         }
         if (StringUtils.hasText(dto.cpf())) {
-            customer.get().setCPF(dto.cpf());
+            customer.get().setCpf(dto.cpf());
         }
         if (StringUtils.hasText(dto.phoneNumber())) {
             customer.get().setEmail(dto.email());
