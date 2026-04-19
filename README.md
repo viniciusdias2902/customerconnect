@@ -62,3 +62,10 @@ O `scripts/seed-customers.sh` envia 50 clientes de teste para a API via POST. Os
 COUNT=100 ./scripts/seed-customers.sh
 BASE_URL=http://localhost:9090 ./scripts/seed-customers.sh
 ```
+
+## Uso de IA
+
+O Claude foi usado para:
+
+- gerar o script `scripts/seed-customers.sh` que popula o banco com dados de teste
+- auxiliar na redação deste README
