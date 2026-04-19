@@ -1,6 +1,6 @@
 # customerconnect
 
-REST API in Spring Boot for managing customers, backed by MariaDB running in Docker.
+API REST em Spring Boot para gerenciamento de clientes, com MariaDB rodando em Docker.
 
 ## Stack
 
@@ -9,53 +9,53 @@ REST API in Spring Boot for managing customers, backed by MariaDB running in Doc
 - MariaDB 11
 - Maven
 
-## Running
+## Executando
 
-Start the database:
+Suba o banco:
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
 ```
 
-Run the application:
+Rode a aplicação:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-The API listens on `http://localhost:8080`. The schema is created and updated automatically by Hibernate (`spring.jpa.hibernate.ddl-auto=update`).
+A API escuta em `http://localhost:8080`. O schema é criado e atualizado automaticamente pelo Hibernate (`spring.jpa.hibernate.ddl-auto=update`).
 
-## Features
+## Funcionalidades
 
-CRUD over a single `Customer` resource.
+CRUD sobre um único recurso `Customer`.
 
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/customers` | Create a customer |
-| GET | `/customers` | List customers with pagination and filters |
-| GET | `/customers/{id}` | Get a customer by id |
-| PUT | `/customers/{id}` | Update a customer (partial: empty fields are ignored) |
-| DELETE | `/customers/{id}` | Delete a customer |
+| Método | Caminho | Descrição |
+|--------|---------|-----------|
+| POST | `/customers` | Criar um cliente |
+| GET | `/customers` | Listar clientes com paginação e filtros |
+| GET | `/customers/{id}` | Buscar um cliente pelo id |
+| PUT | `/customers/{id}` | Atualizar um cliente (parcial: campos vazios são ignorados) |
+| DELETE | `/customers/{id}` | Remover um cliente |
 
-Query parameters on `GET /customers`:
+Parâmetros de query em `GET /customers`:
 
-- `page` (default `0`)
-- `pageSize` (default `10`)
-- `direction` — `asc` or `desc`, applied to `registerDate` (default `asc`)
-- `cpf` — optional filter
-- `email` — optional filter
+- `page` (padrão `0`)
+- `pageSize` (padrão `10`)
+- `direction` — `asc` ou `desc`, aplicado a `registerDate` (padrão `asc`)
+- `cpf` — filtro opcional
+- `email` — filtro opcional
 
-A `Customer` has: `id`, `name`, `email` (unique), `cpf` (unique), `phoneNumber`, `registerDate`, `updatedDate`.
+Um `Customer` tem: `id`, `name`, `email` (único), `cpf` (único), `phoneNumber`, `registerDate`, `updatedDate`.
 
-## Bruno collection
+## Coleção Bruno
 
-The `bruno/` folder holds a Bruno collection with one request per endpoint and a `local` environment pointing to `http://localhost:8080`. Open the folder in [Bruno](https://www.usebruno.com/) to use it.
+A pasta `bruno/` tem uma coleção com uma request por endpoint e um environment `local` apontando para `http://localhost:8080`. Abra a pasta no [Bruno](https://www.usebruno.com/) para usar.
 
-![Bruno HTTP Collection](docs/bruno-collection.png)
+![Coleção HTTP no Bruno](docs/bruno-collection.png)
 
-## Seed script
+## Script de seed
 
-`scripts/seed-customers.sh` posts 50 test customers to the API. The payloads are deterministic by index (unique `email`/`cpf`), so re-running against existing data will fail on the unique constraints — truncate the `customer` table first.
+O `scripts/seed-customers.sh` envia 50 clientes de teste para a API via POST. Os payloads são determinísticos por índice (`email` e `cpf` únicos), então rodar novamente sobre dados existentes falha nas constraints de unicidade — dê `TRUNCATE` na tabela `customer` antes.
 
 ```bash
 ./scripts/seed-customers.sh
