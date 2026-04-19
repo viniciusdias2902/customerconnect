@@ -76,15 +76,7 @@ public class CustomerEntity {
         return registerDate;
     }
 
-    public void setRegisterDate(LocalDateTime registerDate) {
-        this.registerDate = registerDate;
-    }
-
     public LocalDateTime getUpdateDate() {
         return updatedDate;
-    }
-
-    public void setUpdateDate(LocalDateTime updateDate) {
-        this.updatedDate = updateDate;
     }
 }
