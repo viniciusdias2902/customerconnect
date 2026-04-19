@@ -76,7 +76,7 @@ public class CustomerService {
             customer.get().setCpf(dto.cpf());
         }
         if (StringUtils.hasText(dto.phoneNumber())) {
-            customer.get().setEmail(dto.email());
+            customer.get().setPhoneNumber(dto.phoneNumber());
         }
     }
 
