@@ -35,9 +35,11 @@ for ((i=1; i<=COUNT; i++)); do
   LAST="${LAST_NAMES[$(((i * 7) % ${#LAST_NAMES[@]}))]}"
   NAME="$FIRST $LAST"
   EMAIL="$(echo "${FIRST}.${LAST}" | tr '[:upper:]' '[:lower:]')${i}@example.com"
-  CPF=$(printf "%011d" "$((10000000000 + i * 13579))")
+  RAW_CPF=$(printf "%011d" "$((10000000000 + i * 13579))")
+  CPF="${RAW_CPF:0:3}.${RAW_CPF:3:3}.${RAW_CPF:6:3}-${RAW_CPF:9:2}"
   DDD="${DDDS[$((i % ${#DDDS[@]}))]}"
-  PHONE="${DDD}9$(printf "%08d" "$((10000000 + i * 97))")"
+  RAW_PHONE=$(printf "%08d" "$((10000000 + i * 97))")
+  PHONE="(${DDD}) 9${RAW_PHONE:0:4}-${RAW_PHONE:4:4}"
 
   STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE_URL/customers" \
     -H "Content-Type: application/json" \
