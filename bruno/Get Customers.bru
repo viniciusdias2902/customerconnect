@@ -1,0 +1,30 @@
+meta {
+  name: Get Customers
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/customers?pageSize=15&direction=desc&cpf=12345678901
+  body: json
+  auth: none
+}
+
+params:query {
+  pageSize: 15
+  direction: desc
+  cpf: 12345678901
+  ~page: 1
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "João da Silva",
+    "cpf": "12345678900",
+    "phoneNumber": "+5511999999999"
+  }
+}
